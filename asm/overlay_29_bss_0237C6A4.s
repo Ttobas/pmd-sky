@@ -2,6 +2,8 @@
 	.include "overlay_29_bss_0237C6A4.inc"
 
 	.bss
+
+	.global ov29_0237C6D4
 ov29_0237C6D4:
 	.space 0x40
 	.global ov29_0237C714

@@ -22,6 +22,7 @@
 #include "overlay_29_022E9FC0.h"
 #include "overlay_29_0234B104.h"
 #include "overlay_29_022E0A18.h"
+#include "overlay_29_022E0B60.h"
 
 #ifdef JAPAN
 #define SET_LEADER_ACTION_DATA_OFFSET -0x2C1
@@ -46,9 +47,7 @@ struct unk_0237C9A4 {
 };
 
 extern struct dungeon *DUNGEON_PTR;
-extern struct dungeon_button_input DUNGEON_BUTTON_INPUT;
 extern struct unk_0237C9A4 ov29_0237C9A4;
-extern u16 ov29_0237C6A4;
 
 extern bool8 CanSeeTarget(struct entity *user, struct entity *target);
 extern bool8 IsBlinded(struct entity *entity, bool8 check_held_item);
@@ -268,7 +267,7 @@ void SetLeaderAction(void)
                 }
             }
             ov29_022F2B74(leader);
-            buttons = ov29_0237C6A4;
+            buttons = STYLUS_MANAGER.status_flags;
             flag_40 = (buttons & 0x40) != 0;
             local_58 = (buttons & 0x10) != 0;
             local_54 = (buttons & 0x20) != 0;
@@ -282,7 +281,7 @@ void SetLeaderAction(void)
                 flag_40 = 0;
             } else {
                 ov29_022E0C2C(r8a);
-                flag_40 = (ov29_0237C6A4 & 0x100) != 0;
+                flag_40 = (STYLUS_MANAGER.status_flags & 0x100) != 0;
             }
             if (local_50) {
                 ov29_022F3EA0(leader, &pos_ae, 0x64, 0);
@@ -291,7 +290,7 @@ void SetLeaderAction(void)
                 }
             }
             both = 0;
-            if ((ov29_0237C6A4 & 0x80) && (ov29_0237C6A4 & 0x1000)) {
+            if ((STYLUS_MANAGER.status_flags & 0x80) && (STYLUS_MANAGER.status_flags & 0x1000)) {
                 both = 1;
             }
             if (both) {
@@ -334,7 +333,7 @@ void SetLeaderAction(void)
                     }
                 } else {
                     tmp = mode;
-                    if ((ov29_0237C6A4 & 0x80) && (ov29_0237C6A4 & 2)) {
+                    if ((STYLUS_MANAGER.status_flags & 0x80) && (STYLUS_MANAGER.status_flags & 2)) {
                         tmp = 1;
                     }
                     if (tmp != 0) {
@@ -668,7 +667,7 @@ void SetLeaderAction(void)
             }
             if (flag_40 != 0 && ov29_0237C9A4.field_0x2 == 0) {
                 GetEntityTouchscreenArea(leader, &area2);
-                if ((ov29_0237C6A4 & 0x100) &&
+                if ((STYLUS_MANAGER.status_flags & 0x100) &&
                     CheckTouchscreenArea((s16) area2.field_0x8, (s16) area2.field_0x0,
                                          (s16) area2.field_0xc, (s16) area2.field_0x4)) {
                     r8flag = 1;
