@@ -24,7 +24,7 @@
 .public ov29_023510E0
 .public ov29_02353540
 .public ov29_02353544
-.public ov29_0237C6A4
+.public STYLUS_MANAGER
 .public ov29_0237C6B8
 .public ov29_0237C6D4
 .public sub_02006564

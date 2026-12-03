@@ -44,7 +44,7 @@
 .public ov29_023526A8
 .public ov29_023526B8
 .public ov29_023535A4
-.public ov29_0237C6A4
+.public STYLUS_MANAGER
 .public ov29_0237CFBB
 .public PlaySeByIdVolumeWrapper
 .public PreprocessString

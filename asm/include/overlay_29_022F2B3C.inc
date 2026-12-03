@@ -79,7 +79,7 @@
 .public ov29_023526F0
 .public ov29_023526F2
 .public ov29_023526F4
-.public ov29_0237C6A4
+.public STYLUS_MANAGER
 .public ov29_0237C9A4
 .public PlayExclamationPointEffect__022E47D4
 .public PlayQuestionMarkEffect

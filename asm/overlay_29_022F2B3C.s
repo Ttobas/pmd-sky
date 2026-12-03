@@ -1248,7 +1248,7 @@ _022F3C84:
 	add r0, r0, #1
 	strh r0, [r6, #4]
 _022F3CAC:
-	ldr r0, _022F3E98 ; =ov29_0237C6A4
+	ldr r0, _022F3E98 ; =STYLUS_MANAGER
 	mov r1, #0
 	ldrh r0, [r0]
 	tst r0, #0x40
@@ -1388,7 +1388,7 @@ _022F3E94: .word 0x000008E7
 #else
 _022F3E94: .word 0x00000BA8
 #endif
-_022F3E98: .word ov29_0237C6A4
+_022F3E98: .word STYLUS_MANAGER
 _022F3E9C: .word DUNGEON_BUTTON_INPUT
 	arm_func_end ov29_022F3B98
 
