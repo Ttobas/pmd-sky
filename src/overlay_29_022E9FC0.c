@@ -6,7 +6,7 @@
 #include "main_0201BCCC.h"
 #include "options.h"
 #include "overlay_29_0234B104.h"
-#include "overlay_29_0237C694.h"
+#include "overlay_29_022E0A18.h"
 
 struct unk_02353560 {
     u8 field_0x0;

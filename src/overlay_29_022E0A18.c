@@ -3,12 +3,9 @@
 #include "overlay_29_0233A218.h"
 #include "overlay_29_022E9FC0.h"
 #include "overlay_29_0234B104.h"
-#include "overlay_29_0237C694.h"
 
 #include "dungeon.h"
 #include "options.h"
-
-
 
 extern struct dungeon *DUNGEON_PTR;
 
@@ -65,6 +62,7 @@ void GetAndStoreButtonInput(void) {
 }
 
 void ov29_022E0B44() {
-    DUNGEON_BUTTON_INPUT.b_frames_counter = 0x3E7;
-    DUNGEON_BUTTON_INPUT.r_frames_counter = 0x3E7;
+    DUNGEON_BUTTON_INPUT.b_frames_counter = 999;
+    DUNGEON_BUTTON_INPUT.r_frames_counter = 999;
 }
+

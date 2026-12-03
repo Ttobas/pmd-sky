@@ -1,7 +1,7 @@
 #include "overlay_29_0234BA54.h"
 #include "overlay_29_0234B024.h"
 #include "overlay_29_022E9FC0.h"
-#include "overlay_29_0237C694.h"
+#include "overlay_29_022E0A18.h"
 
 extern struct message_log_info MESSAGE_LOG_INFO;
 extern struct dungeon_button_input DUNGEON_BUTTON_INPUT;

@@ -22,7 +22,6 @@
 #include "overlay_29_022E9FC0.h"
 #include "overlay_29_0234B104.h"
 #include "overlay_29_022E0A18.h"
-#include "overlay_29_0237C694.h"
 
 #ifdef JAPAN
 #define SET_LEADER_ACTION_DATA_OFFSET -0x2C1
