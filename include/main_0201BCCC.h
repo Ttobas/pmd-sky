@@ -2,7 +2,11 @@
 #define PMDSKY_MAIN_0201BCCC_H
 
 struct unk_oam_sub {
-    u8 field_0x0[0x70];
+    u8 field_0x00[0x0C];
+    u16 field_0x0C;
+    u8 field_0x0E[0x56];
+    u32 base_vram_addr;
+    u8 field_0x68[0x08];
 };
 
 struct unk_oam_elem {

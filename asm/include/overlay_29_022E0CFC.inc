@@ -16,6 +16,7 @@
 .public LoadWteFromFileDirectory
 .public Memcpy32
 .public Memset32
+.public OamTileNumberToVramAddressOv29
 .public OBJ_GRAPHICS_CONTROLS_PTR
 .public ov10_022C4D54
 .public ov29_02335760

@@ -51,9 +51,9 @@
 .public LogMessageByIdWithPopupCheckUser
 .public OBJ_GRAPHICS_CONTROLS_PTR
 .public ov29_022E0B44
-.public ov29_022E0C64
-.public ov29_022E0C80
-.public ov29_022E0C9C
+.public GetTouchScreenCurrentStylusPos
+.public GetTouchScreenLastStylusPos
+.public GetTouchScreenLastStylusTapPos
 .public ov29_022E8104
 .public ov29_022E81F8
 .public ov29_022EB568

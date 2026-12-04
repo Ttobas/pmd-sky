@@ -67,13 +67,22 @@ struct stylus_manager {
 
 extern struct stylus_manager STYLUS_MANAGER;
 
-void ov29_022E0B60();
+void TouchScreenProcessInput();
 void ov29_022E0C2C(u8 param);
 u8 ov29_022E0C3C();
 void ov29_022E0C4C();
-void ov29_022E0C64(struct stylus_position *param);
-void ov29_022E0C80(struct stylus_position *param);
-void ov29_022E0C9C(struct stylus_position *param);
+void GetTouchScreenCurrentStylusPos(struct stylus_position *param);
+void GetTouchScreenLastStylusPos(struct stylus_position *param);
+void GetTouchScreenLastStylusTapPos(struct stylus_position *param);
 u16 CheckTouchscreenArea(s32 lower_x, s32 lower_y, s32 upper_x, s32 upper_y);
+void ov29_022E0CFC();
+void ov29_022E0DD8();
+void ov29_022E0DE4();
+void ov29_022E0DF0();
+void ov29_022E0DFC();
+void ov29_022E0E44();
+void ov29_022E0E8C();
+void ov29_022E0F14(s32 param1, s32 param2);
+u32* OamTileNumberToVramAddressOv29(s16 oam_tile_num, u8 screen_index);
 
 #endif

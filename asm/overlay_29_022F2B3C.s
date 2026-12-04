@@ -1403,15 +1403,15 @@ ov29_022F3EA0: ; 0x022F3EA0
 	mov r6, #0
 	add r0, sp, #0
 	bne _022F3ECC
-	bl ov29_022E0C64
+	bl GetTouchScreenCurrentStylusPos
 	b _022F3EE0
 _022F3ECC:
 	cmp r2, #0x65
 	bne _022F3EDC
-	bl ov29_022E0C80
+	bl GetTouchScreenLastStylusPos
 	b _022F3EE0
 _022F3EDC:
-	bl ov29_022E0C9C
+	bl GetTouchScreenLastStylusTapPos
 _022F3EE0:
 	ldr r1, _022F40AC ; =DUNGEON_PTR
 	ldr r0, _022F40B0 ; =0x0001A224

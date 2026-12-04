@@ -2,11 +2,10 @@
 #include "overlay_29_0234B024.h"
 #include "overlay_29_022E9FC0.h"
 #include "overlay_29_022E0A18.h"
+#include "overlay_29_022E0B60.h"
 
 extern struct message_log_info MESSAGE_LOG_INFO;
-extern struct dungeon_button_input DUNGEON_BUTTON_INPUT;
 
-extern void ov29_022E0B60(s32 a);
 extern void ov29_0233A248(s32 a);
 extern void sub_0204833C(void);
 extern s32 sub_02048360(void);
@@ -118,5 +117,5 @@ s32 OpenMessageLog(s32 param_1, s32 param_2)
 
 void ov29_0234BBDC(s32 a)
 {
-    ov29_022E0B60(a);
+    TouchScreenProcessInput(a);
 }
