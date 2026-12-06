@@ -1,6 +1,7 @@
 #include "overlay_29_022E0B60.h"
 
 #include "main_0201BCCC.h"
+#include "directory_file_mngr.h"
 #include "options.h"
 
 extern struct unk_0201BCCC *OBJ_GRAPHICS_CONTROLS_PTR;
@@ -17,7 +18,7 @@ extern void sub_02009194();
 extern void sub_020091B0();
 extern void sub_020091CC();
 extern void sub_020090A0(); 
-extern void sub_02008F3C(s32 param1, s16 param2); 
+extern void sub_02008F3C(s32, s16); 
 
 struct stylus_manager STYLUS_MANAGER = {0};
 
