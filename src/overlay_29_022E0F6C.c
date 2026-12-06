@@ -19,20 +19,12 @@ extern void UnloadWte(struct wte_handle*);
 extern void LoadTextureUi();
 extern void ov29_02335774();
 
-// This one should? place the structure in .data, but in reality it doesn't seem to exist anywhere
-/*
-#pragma define_section data ".data" ".data" RW
-#pragma section data begin
-struct unk_02353540 ov29_02353540 = { 0, { 0, 0 } };
-#pragma section data end
-*/
 
-// This one correctly places the structure at the correct location in memory, but it's not all 0
-// struct unk_02353540 ov29_02353540 = { 0, { 0, 0xAABBCCDD } };
+// Duplicates variables living in the same location in .data, for matching purpose.
+extern struct unk_02353540 ov29_02353540;
+extern struct unk_02353540 ov29_02353540_fields;
 
-// This one places the structure in .bss
-// struct unk_02353540 ov29_02353540 = { 0, { 0, 0 } };
-
+// Run once at the loading of a dungeon, loads some files in memory.
 void ov29_022E0F6C() {
     struct palette_init_info paletteInfo2;
     struct palette_init_info paletteInfo1;
@@ -92,8 +84,8 @@ void ov29_022E0F6C() {
     Memcpy32(OamTileNumberToVramAddressOv29(0x70, 1), FILE_LOC_0x3E6, 0x80);
     UnloadFile(&file_result);
     
-    DirectoryFileMngr_OpenDirectoryFile(PACK_ARCHIVE_DUNGEON, 0x3E4, &ov29_02353540.file_result, 0);
-    HandleSir0Translation(&ov29_02353540, ov29_02353540.file_result.data);
+    DirectoryFileMngr_OpenDirectoryFile(PACK_ARCHIVE_DUNGEON, 0x3E4, &ov29_02353540_fields.file_result, 0);
+    HandleSir0Translation(&ov29_02353540, ov29_02353540_fields.file_result.data);
     
 #ifdef JAPAN
     LoadWteFromFileDirectory(&wte_hndl, 4, 0x3f4, 0);

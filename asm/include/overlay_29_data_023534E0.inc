@@ -1,4 +1,8 @@
 #pragma once
+.public ov29_0230D704
+.public ov29_0230D70C
+.public ov29_0230D738
+.public ov29_0230D76C
 .public ov29_0234FD28
 .public ov29_0234FD38
 .public ov29_0234FD58
@@ -13,3 +17,6 @@
 .public ov29_0234FDB8
 .public ov29_0234FDC0
 .public ov29_0234FDC8
+.public ov29_023527E0
+.public ov29_023527E4
+.public ov29_023527E8
