@@ -1,3 +1,4 @@
+#include "audio.h"
 #include "dg.h"
 #include "spawn_1.h"
 #include "options.h"
@@ -34,7 +35,6 @@
 #include "dg_object.h"
 #include "overlay_29_0234B024.h"
 #include "overlay_29_0233A218.h"
-#include "overlay_29_022EAEFC.h"
 #include "overlay_29_022EFA6C.h"
 #include "overlay_29_02338560.h"
 #include "overlay_29_022E9FC0.h"
@@ -56,6 +56,7 @@
 #include "overlay_29_0234AFFC.h"
 #include "overlay_29_0234B104.h"
 #include "main_0205B77C.h"
+#include "dungeon_audio.h"
 
 extern void SpawnTraps(void);
 extern void LoadMonsterSprites(void);
@@ -113,7 +114,7 @@ extern void ov10_022BDB80(u32 param_1, u16 param_2);
 extern void ov10_022BDBA4(u32 param_1, u16 param_2);
 extern void ov10_022BDBB0(u8 param_1);
 extern void ov10_022BDC0C(void);
-extern void ov29_022DD5B4(void);
+extern void LoadStatusIcons(void);
 extern void ov29_022DD7AC(void);
 extern void ov29_022DDE00(s32 param_1);
 extern void ov29_022DE15C(void);
@@ -140,9 +141,7 @@ extern void ov29_022E6F94(void);
 extern void ov29_022E8708(void);
 extern void ov29_022E8BFC(bool8 value);
 extern void ov29_022E9F18(void);
-extern void ov29_022EAD68(void);
-extern void ov29_022EAEAC(s32 param_1);
-extern void ov29_022EAF48(u16 param_1, bool8 param_2);
+extern void InitFloorMusic(void);
 extern bool8 ov29_022ECF78(void);
 extern void ov29_022ECFB8(struct unk_dungeon_init *summary);
 extern void ov29_022ED030(void);
@@ -170,9 +169,9 @@ extern void ov29_022FE2E4(void);
 extern void ov29_022FE4A8(void);
 extern void ov29_0231B39C(void *param_1);
 extern void ov29_0231B460(void);
-extern void ov29_02334D58(void);
-extern void ov29_02334DA8(enum weather_id weather);
-extern void ov29_02335044(bool8 value);
+extern void SetNewFloorWeather(void);
+extern void InitNaturalWeather(enum weather_id weather);
+extern void HandleWeatherFormChanges(bool8 value);
 extern void ov29_023359F8(bool8 value);
 extern void ov29_023362EC(void);
 extern void ov29_02336460(void);
@@ -221,7 +220,6 @@ extern void ov29_0234CB54(void);
 extern s32 sub_02001808(void);
 extern void sub_02009194(s32, s32);
 extern void sub_020091B0(s32, s32);
-extern u16 sub_02017B00(void);
 extern bool8 sub_0204F1B4(s8 *result);
 extern void *sub_02051DFC(u32, u32);
 extern void *sub_02051ED4(u32);
@@ -333,8 +331,8 @@ s32 RunDungeon(struct dungeon_init *dungeon_init_data, struct dungeon *dungeon)
     ov29_022ED030();
     LoadWeather3DFiles();
     ov29_02338F10();
-    u16 music_id = sub_02017B00();
-    ov29_022EAF48(music_id, init_field_0x4);
+    u16 music_id = GetPlayingBgmIdVeneer();
+    InitDungeonMusicState((enum music_id) music_id, init_field_0x4);
     AllocTopScreenStatus();
     ov29_022E6F94();
     ov29_022E1640();  // some entity initialization
@@ -568,14 +566,14 @@ s32 RunDungeon(struct dungeon_init *dungeon_init_data, struct dungeon *dungeon)
 
         if (init_field_0x4 == 0)
         {
-            ov29_02334DA8(WEATHER_CLEAR);
+            InitNaturalWeather(WEATHER_CLEAR);
         }
 
         ov29_023389C4(DUNGEON_PTR[0]->gen_info.tileset_id);
 
         ov29_02338A4C(DUNGEON_PTR[0]->weather.weather);
         ov29_022E8708();
-        ov29_022DD5B4();
+        LoadStatusIcons();
         ov29_023369F8();
         CopySpawnEntriesOnce();
         LoadMonsterSprites();
@@ -596,7 +594,7 @@ s32 RunDungeon(struct dungeon_init *dungeon_init_data, struct dungeon *dungeon)
 
         if (init_field_0x4 == 0)
         {
-            ov29_022EAD68();
+            InitFloorMusic();
             ov29_022EF738();
         }
 
@@ -782,10 +780,10 @@ s32 RunDungeon(struct dungeon_init *dungeon_init_data, struct dungeon *dungeon)
 
             if (DUNGEON_PTR[0]->field_0x9 == FALSE)
             {
-                ov29_02334D58();
+                SetNewFloorWeather();
                 if (GetApparentWeather(0) != WEATHER_CLEAR)
                 {
-                    ov29_02335044(1);
+                    HandleWeatherFormChanges(1);
                 }
             }
 
@@ -1111,9 +1109,9 @@ s32 RunDungeon(struct dungeon_init *dungeon_init_data, struct dungeon *dungeon)
         {
             ov29_022ECFB8(&dungeon_init_data->field_0xC0);
             DUNGEON_PTR[0]->thief_alert_event = FALSE;
-            SetUnkMusicFlag(0);
+            SetDungeonMusicOverrideEvent(0);
             DUNGEON_PTR[0]->monster_house_triggered_event = FALSE;
-            DUNGEON_PTR[0]->field_0x796 = 0x3e7;
+            DUNGEON_PTR[0]->music_override_id = MUSIC_NONE_0x3E7;
             DUNGEON_PTR[0]->standing_in_kecleon_shop = FALSE;
         }
 
@@ -1201,7 +1199,7 @@ s32 RunDungeon(struct dungeon_init *dungeon_init_data, struct dungeon *dungeon)
     // The common exit point for the floor loop.
 
     SetBothScreensWindowColorToDefault();
-    ov29_022EAEAC(0x14);
+    FadeOutDungeonAudio(0x14);
     ov29_022DDE00(0x14);
     ov29_022E15C8();
     ov29_022E1604();

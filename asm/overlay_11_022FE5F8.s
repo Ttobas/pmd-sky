@@ -3341,7 +3341,7 @@ _023010C8: ; jump table
 	b _0230111C ; case 6
 	b _0230111C ; case 7
 _023010E8:
-	bl ov11_02304AE0
+	bl InitBagMenu
 	mov r0, #4
 	ldmia sp!, {r3, pc}
 _023010F4:
@@ -7809,15 +7809,15 @@ IsBagNotEmpty: ; 0x02304AC4
 	ldmia sp!, {r3, pc}
 	arm_func_end IsBagNotEmpty
 
-	arm_func_start ov11_02304AE0
-ov11_02304AE0: ; 0x02304AE0
+	arm_func_start InitBagMenu
+InitBagMenu: ; 0x02304AE0
 	ldr ip, _02304AEC ; =InitMenu
 	ldr r0, _02304AF0 ; =ov11_02322B6C
 	bx ip
 	.align 2, 0
 _02304AEC: .word InitMenu
 _02304AF0: .word ov11_02322B6C
-	arm_func_end ov11_02304AE0
+	arm_func_end InitBagMenu
 
 	arm_func_start ov11_02304AF4
 ov11_02304AF4: ; 0x02304AF4
@@ -9214,7 +9214,7 @@ _02305D08:
 	ldr r1, [r1]
 	str r0, [r1, #0x44]
 	mov r0, #0
-	bl PlaySeVolumeWrapper
+	bl PlayUiSound
 	ldr r0, _02306148 ; =ov11_02324D84
 	ldr r0, [r0]
 	ldrsb r0, [r0, #0x49]
@@ -9247,7 +9247,7 @@ _02305D9C:
 	cmp r0, #0
 	bne _02305DE4
 	mov r0, #5
-	bl PlaySeVolumeWrapper
+	bl PlayUiSound
 _02305DE4:
 	bl SortItemsInBag
 	bl GetNbItemsInBag
@@ -9828,7 +9828,7 @@ _02306524:
 	cmp r0, #0
 	beq _02306538
 	mov r0, #3
-	bl sub_02017C50
+	bl PlayMeByIdVeneer
 _02306538:
 	ldr r0, _02306768 ; =ov11_02324D88
 	mov r3, #0xa
@@ -10212,7 +10212,7 @@ _023069F4:
 	cmp r0, #0
 	beq _02306A08
 	mov r0, #3
-	bl sub_02017C50
+	bl PlayMeByIdVeneer
 _02306A08:
 	ldr r0, _02306C38 ; =ov11_02324D88
 	mov r3, #0xa
@@ -10509,7 +10509,7 @@ _02306D84:
 	cmp r0, #0
 	beq _02306DA0
 	mov r0, #3
-	bl sub_02017C50
+	bl PlayMeByIdVeneer
 _02306DA0:
 	bl ov11_023071C4
 	ldr r0, _023071C0 ; =ov11_02324D88
@@ -10552,7 +10552,7 @@ _02306DE8:
 	ldr r1, [r1]
 	str r0, [r1, #4]
 	mov r0, #0
-	bl PlaySeVolumeWrapper
+	bl PlayUiSound
 	bl sub_0203A5F0
 	bl sub_0203A51C
 	ldr r0, _023071C0 ; =ov11_02324D88

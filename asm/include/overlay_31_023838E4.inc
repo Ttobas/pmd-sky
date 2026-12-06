@@ -219,9 +219,10 @@
 .public OVERLAY31_UNKNOWN_STRUCT__NA_2389FE8
 .public OVERLAY31_UNKNOWN_STRUCT__NA_238A144
 .public OVERLAY31_UNKNOWN_STRUCT__NA_238A190
+.public PlaySeById
 .public PlaySeByIdIfNotSilence
-.public PlaySeByIdVolumeWrapper
-.public PlaySeVolumeWrapper
+.public PlaySeByIdVolumeVeneer
+.public PlayUiSound
 .public PlayWindowInputSound
 .public PopInventoryMenuField0x1A3
 .public PreprocessString
@@ -242,7 +243,6 @@
 .public StringFromId
 .public sub_02001808
 .public sub_0200B3D4
-.public sub_02017C74
 .public sub_02027B1C
 .public sub_0202810C
 .public sub_0202812C

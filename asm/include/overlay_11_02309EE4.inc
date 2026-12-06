@@ -62,7 +62,9 @@
 .public ov11_02322FF4
 .public ov11_02324D94
 .public ov11_02324D98
-.public PlaySeVolumeWrapper
+.public PlayMeByIdVeneer
+.public PlaySeByIdVolumeVeneer
+.public PlayUiSound
 .public PreprocessStringFromId
 .public SetCollectionMenuField0x1A4
 .public SetCollectionMenuField0x1C8
@@ -73,8 +75,6 @@
 .public sub_0200FD48
 .public sub_02010044
 .public sub_02011420
-.public sub_02017C50
-.public sub_02017C74
 .public sub_020262E0
 .public sub_0202836C
 .public sub_0202A03C

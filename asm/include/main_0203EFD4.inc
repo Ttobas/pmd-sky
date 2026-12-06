@@ -104,8 +104,9 @@
 .public MemZero
 .public MISSION_REWARD_STRUCT_MAIN_PTR
 .public PlayAdvancedTextBoxInputSound
-.public PlaySeByIdVolumeWrapper
-.public PlaySeVolumeWrapper
+.public PlaySeById
+.public PlaySeByIdVolumeVeneer
+.public PlayUiSound
 .public PreprocessString
 .public RemoveEmptyItemsInBag
 .public ResumeAdvancedMenu
@@ -128,7 +129,6 @@
 .public sub_0200FD48
 .public sub_02013E54
 .public sub_02013F58
-.public sub_02017C74
 .public sub_02025D50
 .public sub_02027B1C
 .public sub_0202810C

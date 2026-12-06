@@ -12,6 +12,7 @@
 .public GraphicsEngine_SetState
 .public GroupOamAttributesBothScreens
 .public HandleMenus
+.public InitAudioCooldowns
 .public InitDungeonPaletteStruct
 .public InitRender3dElement64
 .public MemAlloc
@@ -36,7 +37,6 @@
 .public ov29_022E0F14
 .public ov29_022E9F9C
 .public ov29_022EA008
-.public ov29_022EAFB0
 .public ov29_0233992C
 .public ov29_0234BBDC
 .public ov29_0234BBE8
@@ -45,6 +45,8 @@
 .public ov29_023537E4
 .public ov30_02382A34
 .public OverlayIsLoaded
+.public StopBgm2CommandVeneer
+.public StopBgmCommandVeneer
 .public sub_0200383C
 .public sub_020038E8
 .public sub_020039E4
@@ -58,10 +60,6 @@
 .public sub_02009514
 .public sub_0200B330
 .public sub_0200B3D4
-.public sub_02017A68
-.public sub_02017A80
-.public sub_02017B70
-.public sub_02017BEC
 .public sub_0201BE28
 .public sub_0201BE84
 .public sub_0201BF4C
@@ -85,3 +83,5 @@
 .public Sys_WaitForVBlank
 .public Task_AbortSync
 .public UnloadOverlay
+.public UpdateAudioCooldowns
+.public UpdateDungeonMusic
